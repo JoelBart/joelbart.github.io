@@ -19,7 +19,7 @@
       <nav aria-label="Main navigation">
         <a href="#system">System</a>
         <a href="#hardware">Hardware</a>
-        <a href="#demo">Bench demo</a>
+        <a href="#demo">Display demos</a>
       </nav>
     </div>
   </header>
@@ -29,7 +29,7 @@
         <p class="eyebrow">Embedded systems portfolio</p>
         <h1 id="project-title">ETH-SLV Modbus<br class="desktop-break"> Display Controller</h1>
         <p class="intro">A two-board controller that turns Ethernet commands into text and color on a HUB75 LED panel.</p>
-        <a class="primary" href="#demo">See the bench demo</a>
+        <a class="primary" href="#demo">See the display demos</a>
         <ul class="technologies" aria-label="Project technologies">
           <li>STM32</li><li>Modbus TCP</li><li>W5500</li><li>HUB75</li>
         </ul>
@@ -88,21 +88,20 @@
     <section class="demo section" id="demo" aria-labelledby="demo-title">
       <div class="wrap demo-grid">
         <div>
-          <h2 id="demo-title">Bench demo</h2>
-          <p>A Modbus client writes <strong>HI</strong> in yellow. After the display master acknowledges the update, the client reads the confirmed state back from ETH-SLV.</p>
-          <p>The bench suite also checks split TCP requests, back-to-back requests, Modbus exceptions, and recovery after an acknowledgment timeout.</p>
+          <h2 id="demo-title">Display demos</h2>
+          <p>See a Modbus TCP command change the color of <strong>Joel Bart.</strong> on the LED panel. The second clip shows the full name, <strong>Joel Bartolo</strong>, scrolling across the display.</p>
         </div>
         <div class="sequence">
           <h3>Write and verify</h3>
           <ol>
-            <li><strong>Check the connection</strong><span>Read holding register <code>0</code> with <code>0x03</code>. Expect <code>0x1234</code>.</span></li>
-            <li><strong>Write yellow HI</strong><span>Write <code>0006 0002 4849</code> at address <code>1</code> with <code>0x10</code>.</span></li>
-            <li><strong>Read the confirmed state</strong><span>Read holding register <code>124</code> with <code>0x03</code>. Expect <code>0x0001</code> after the master replies.</span></li>
+            <li><strong>Send a color and message</strong><span>In QModMaster, use <code>0x10</code> to write the color, message length, and text starting at holding register <code>1</code>. Magenta is <code>0x0005</code>.</span></li>
+            <li><strong>Verify the color on the panel</strong><span>Check the Modbus write acknowledgment, then watch the panel display the selected color.</span></li>
+            <li><strong>Check the scrolling text</strong><span>In the second video, watch the full name <strong>Joel Bartolo</strong> pass across the panel.</span></li>
           </ol>
         </div>
       </div>
       <div class="wrap display-media">
-        <h3>Display demo videos</h3>
+        <h3>Videos</h3>
         <div class="video-grid">
           <figure>
             <video controls playsinline preload="metadata" width="848" height="478" aria-label="Color changes on the ETH-SLV display">
