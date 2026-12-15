@@ -8,7 +8,7 @@
   <meta property="og:description" content="An embedded systems case study covering Ethernet, inter-board communication, display control, and bench testing.">
   <meta property="og:image" content="https://joelbart.github.io/assets/system-architecture.png">
   <link rel="canonical" href="https://joelbart.github.io/">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=display-demos">
   <title>ETH-SLV Modbus Display Controller</title>
 </head>
 <body>
@@ -99,6 +99,60 @@
             <li><strong>Write yellow HI</strong><span>Write <code>0006 0002 4849</code> at address <code>1</code> with <code>0x10</code>.</span></li>
             <li><strong>Read the confirmed state</strong><span>Read holding register <code>124</code> with <code>0x03</code>. Expect <code>0x0001</code> after the master replies.</span></li>
           </ol>
+        </div>
+      </div>
+      <div class="wrap display-media">
+        <h3>Display demo videos</h3>
+        <div class="video-grid">
+          <figure>
+            <video controls playsinline preload="metadata" width="848" height="478" aria-label="Color changes on the ETH-SLV display">
+              <source src="assets/changing-color.mp4" type="video/mp4">
+              <a href="assets/changing-color.mp4">Open the color changes video</a>
+            </video>
+            <figcaption>Changing the display color</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="metadata" width="848" height="478" aria-label="Joel Bartolo scrolling across the ETH-SLV display">
+              <source src="assets/scrolling-text.mp4" type="video/mp4">
+              <a href="assets/scrolling-text.mp4">Open the scrolling text video</a>
+            </video>
+            <figcaption>“Joel Bartolo” scrolling across the panel</figcaption>
+          </figure>
+        </div>
+        <h3>Startup and display colors</h3>
+        <div class="display-photos">
+          <figure>
+            <img src="assets/display-startup.png" width="780" height="341" alt="Five illuminated dashes across the LED panel at startup" loading="lazy">
+            <figcaption>Startup</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/display-blue.png" width="918" height="371" alt="The panel showing JOEL BART. in blue" loading="lazy">
+            <figcaption>Blue</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/display-green.png" width="882" height="297" alt="The panel showing JOEL BART. in green" loading="lazy">
+            <figcaption>Green</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/display-cyan.png" width="872" height="282" alt="The panel showing JOEL BART. in cyan" loading="lazy">
+            <figcaption>Cyan</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/display-red.png" width="910" height="300" alt="The panel showing JOEL BART. in red" loading="lazy">
+            <figcaption>Red</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/display-magenta.png" width="895" height="323" alt="The panel showing JOEL BART. in magenta" loading="lazy">
+            <figcaption>Magenta</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/display-yellow.png" width="848" height="287" alt="The panel showing JOEL BART. in yellow" loading="lazy">
+            <figcaption>Yellow</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/display-white.png" width="817" height="291" alt="The panel showing JOEL BART. in white" loading="lazy">
+            <figcaption>White</figcaption>
+          </figure>
         </div>
       </div>
     </section>
