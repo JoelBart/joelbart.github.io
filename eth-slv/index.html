@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Joel Bartolo’s two-board STM32 display controller. A Modbus TCP request travels over Ethernet and UART to a HUB75 LED panel.">
+  <meta property="og:title" content="ETH-SLV Modbus Display Controller">
+  <meta property="og:description" content="An embedded systems case study covering Ethernet, inter-board communication, display control, and bench testing.">
+  <meta property="og:image" content="https://joelbart.github.io/assets/system-architecture.png">
+  <link rel="canonical" href="https://joelbart.github.io/eth-slv/">
+  <link rel="stylesheet" href="../styles.css?v=display-demos">
+  <title>ETH-SLV Modbus Display Controller</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">JB</span> Joel Bartolo</a>
+      <nav aria-label="Main navigation">
+        <a href="#system">System</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#demo">Display demos</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="project-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Embedded systems portfolio</p>
+        <h1 id="project-title">ETH-SLV Modbus<br class="desktop-break"> Display Controller</h1>
+        <p class="intro">A two-board controller that turns Ethernet commands into text and color on a HUB75 LED panel.</p>
+        <a class="primary" href="#demo">See the display demos</a>
+        <ul class="technologies" aria-label="Project technologies">
+          <li>STM32</li><li>Modbus TCP</li><li>W5500</li><li>HUB75</li>
+        </ul>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-art">
+          <img class="master-render" src="../assets/eagle-master-front.png" alt="Angled KiCad render of the EAGLE-MASTER controller PCB" width="1131" height="770" fetchpriority="high">
+          <img class="slave-render" src="../assets/eth-slv-front.png" alt="Angled KiCad render of the ETH-SLV Ethernet PCB" width="900" height="587">
+        </div>
+        <figcaption>KiCad renders of EAGLE-MASTER and ETH-SLV</figcaption>
+      </figure>
+    </section>
+
+    <section class="section system" id="system" aria-labelledby="system-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="system-title">From Ethernet to pixels</h2>
+          <p>ETH-SLV translates Modbus requests into ModuleLink commands. EAGLE-MASTER scans the LED panel, confirms display updates over UART, and reports an overcurrent trip through a separate alert line.</p>
+        </div>
+        <figure class="architecture">
+          <img src="../assets/system-architecture.png" alt="A Modbus client talks to ETH-SLV over Ethernet. ETH-SLV and EAGLE-MASTER exchange ModuleLink messages over UART. The master drives the HUB75 display and signals faults over MOD_NALRT." width="1840" height="640" loading="lazy">
+        </figure>
+        <div class="contribution">
+          <h3>My contribution</h3>
+          <p>I implemented the Modbus register map, the firmware link between the boards, and the bench tests that check request framing, display updates, and fault reporting. I also documented commissioning and network recovery.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="hardware" aria-labelledby="hardware-title">
+      <h2 id="hardware-title">Hardware and power</h2>
+      <div class="boards">
+        <article class="board">
+          <figure><img src="../assets/eth-slv-dimensions.png" alt="Dimensioned top view of the 60 by 50 mm ETH-SLV PCB" width="1142" height="845" loading="lazy"></figure>
+          <div class="board-copy">
+            <h3>ETH-SLV</h3>
+            <p class="part">STM32G0B1CEU6</p>
+            <p>Receives 3.3 V DC from EAGLE-MASTER. Runs the Modbus TCP server through a W5500 Ethernet controller and stores network settings in flash.</p>
+          </div>
+        </article>
+        <article class="board">
+          <figure><img src="../assets/eagle-master-dimensions.png" alt="Dimensioned top view of the 90 by 80 mm EAGLE-MASTER PCB" width="976" height="842" loading="lazy"></figure>
+          <div class="board-copy">
+            <h3>EAGLE-MASTER</h3>
+            <p class="part">STM32G474CBT6</p>
+            <p>Receives 5 V DC from the converter and supplies 3.3 V DC to ETH-SLV. Drives the HUB75 panel and shuts down display output immediately when the INA180 protection trips.</p>
+          </div>
+        </article>
+      </div>
+      <div class="contribution">
+        <h3>Bench power</h3>
+        <p>A 5 V AC–DC converter plugs into a wall outlet and supplies two 5 V DC branches. One feeds the EAGLE-MASTER (EAGLE-MST), which supplies 3.3 V DC to ETH-SLV. The other feeds the 320 × 160 mm P10 RGB LED panel directly. The panel receives display data over HUB75 from EAGLE-MASTER.</p>
+      </div>
+    </section>
+
+    <section class="demo section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap demo-grid">
+        <div>
+          <h2 id="demo-title">Display demos</h2>
+          <p>See a Modbus TCP command change the color of <strong>Joel Bart.</strong> on the LED panel. The second clip shows the full name, <strong>Joel Bartolo</strong>, scrolling across the display.</p>
+        </div>
+        <div class="sequence">
+          <h3>Write and verify</h3>
+          <ol>
+            <li><strong>Send a color and message</strong><span>In QModMaster, use <code>0x10</code> to write the color, message length, and text starting at holding register <code>1</code>. Magenta is <code>0x0005</code>.</span></li>
+            <li><strong>Verify the color on the panel</strong><span>Check the Modbus write acknowledgment, then watch the panel display the selected color.</span></li>
+            <li><strong>Check the scrolling text</strong><span>In the second video, watch the full name <strong>Joel Bartolo</strong> pass across the panel.</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="wrap display-media">
+        <h3>Videos</h3>
+        <div class="video-grid">
+          <figure>
+            <video controls playsinline preload="metadata" width="848" height="478" aria-label="Color changes on the ETH-SLV display">
+              <source src="../assets/changing-color.mp4" type="video/mp4">
+              <a href="../assets/changing-color.mp4">Open the color changes video</a>
+            </video>
+            <figcaption>Changing the display color</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="metadata" width="848" height="478" aria-label="Joel Bartolo scrolling across the ETH-SLV display">
+              <source src="../assets/scrolling-text.mp4" type="video/mp4">
+              <a href="../assets/scrolling-text.mp4">Open the scrolling text video</a>
+            </video>
+            <figcaption>“Joel Bartolo” scrolling across the panel</figcaption>
+          </figure>
+        </div>
+        <h3>Startup and display colors</h3>
+        <div class="display-photos">
+          <figure>
+            <img src="../assets/display-startup.png" width="780" height="341" alt="Five illuminated dashes across the LED panel at startup" loading="lazy">
+            <figcaption>Startup</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/display-blue.png" width="918" height="371" alt="The panel showing JOEL BART. in blue" loading="lazy">
+            <figcaption>Blue</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/display-green.png" width="882" height="297" alt="The panel showing JOEL BART. in green" loading="lazy">
+            <figcaption>Green</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/display-cyan.png" width="872" height="282" alt="The panel showing JOEL BART. in cyan" loading="lazy">
+            <figcaption>Cyan</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/display-red.png" width="910" height="300" alt="The panel showing JOEL BART. in red" loading="lazy">
+            <figcaption>Red</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/display-magenta.png" width="895" height="323" alt="The panel showing JOEL BART. in magenta" loading="lazy">
+            <figcaption>Magenta</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/display-yellow.png" width="848" height="287" alt="The panel showing JOEL BART. in yellow" loading="lazy">
+            <figcaption>Yellow</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/display-white.png" width="817" height="291" alt="The panel showing JOEL BART. in white" loading="lazy">
+            <figcaption>White</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Joel Bartolo</span>
+      <a href="https://github.com/JoelBart">GitHub profile</a>
+    </div>
+  </footer>
+</body>
+</html>
