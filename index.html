@@ -3,45 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Embedded systems projects by Joel Bartolo.">
+  <meta name="description" content="Joel Bartolo designs PCBs and develops firmware for embedded systems. Explore his projects and technical experience.">
   <link rel="canonical" href="https://joelbart.github.io/">
-  <link rel="stylesheet" href="styles.css?v=display-demos">
-  <title>Joel Bartolo | Embedded Systems Projects</title>
-  <style>
-    .projects { margin-top: clamp(2rem, 5vw, 4rem); }
-    .project-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr)); gap: 1.5rem; margin-top: 1.35rem; }
-    .project-card > img { height: auto; }
-    .project-card h2 { margin-bottom: .65rem; font-size: clamp(1.25rem, 2vw, 1.7rem); }
-  </style>
+  <link rel="stylesheet" href="styles.css?v=portfolio">
+  <link rel="stylesheet" href="home.css">
+  <title>Joel Bartolo | Embedded Systems &amp; PCB Design</title>
+  <script src="local-links.js" defer></script>
   <script>
     if (["#system", "#hardware", "#demo"].includes(window.location.hash)) {
-      window.location.replace("./eth-slv/" + window.location.hash);
+      const caseStudy = window.location.protocol === "file:" ? "./projects/eagle/eth-slv/index.html" : "./projects/eagle/eth-slv/";
+      window.location.replace(caseStudy + window.location.hash);
     }
   </script>
 </head>
-<body>
+<body class="portfolio-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">JB</span> Joel Bartolo</a>
+      <a class="brand" href="./" aria-current="page"><span class="brand-mark" aria-hidden="true">JB</span> Joel Bartolo</a>
       <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="https://github.com/JoelBart">GitHub profile</a>
+        <a href="projects/">Projects</a>
+        <a href="cv/">CV</a>
+        <a href="contact/">Contact</a>
       </nav>
     </div>
   </header>
-  <main class="wrap section" id="main">
-    <h1>Embedded systems projects</h1>
-    <section class="projects" id="projects" aria-label="Projects">
-      <div class="project-list">
-        <article class="board project-card">
-          <img src="assets/display-magenta.png" width="895" height="323" alt="The ETH-SLV LED panel displaying JOEL BART. in magenta">
-          <div class="board-copy">
-            <h2><a href="eth-slv/">ETH-SLV Modbus Display Controller</a></h2>
-            <p>A two-board STM32 controller that sends text and color to a HUB75 LED display over Modbus TCP.</p>
-          </div>
-        </article>
+  <main class="wrap" id="main">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-bio">
+        <h1 id="home-title">Joel Bartolo</h1>
+        <p class="home-role">Embedded systems &amp; PCB design</p>
+        <p class="intro">I design PCBs and develop firmware for embedded systems. My work covers schematic design, board bring-up, and bench testing.</p>
+        <div class="home-actions">
+          <a class="primary" href="projects/">View projects</a>
+          <a class="home-secondary" href="cv/">View CV</a>
+        </div>
       </div>
+      <!-- When a portrait is ready, add an image with alt text and remove aria-hidden. -->
+      <figure class="home-portrait" aria-hidden="true"></figure>
     </section>
   </main>
 </body>

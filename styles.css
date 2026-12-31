@@ -1,9 +1,9 @@
 :root {
   color-scheme: light;
-  --ink: #152730;
-  --sub: #43565e;
-  --paper: #f3f6f5;
-  --line: #cad7d5;
+  --ink: #18242b;
+  --sub: #48585e;
+  --paper: #f7f8f6;
+  --line: #d6dfd9;
   --teal: #006650;
   --dark: #142a2d;
   --mint: #a2eac7;
@@ -101,4 +101,29 @@ code { color: var(--mint); font-family: Consolas, ui-monospace, monospace; font-
   .hero-art { padding-left: 5%; }
   .hero { min-height: 0; }
   .sequence { padding: 1.1rem; }
+}
+
+.portfolio-page {
+  min-height: 100vh;
+}
+
+.portfolio-page .wrap {
+  width: min(67rem, calc(100% - 3rem));
+}
+
+.portfolio-page main.section h1 {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  letter-spacing: -.055em;
+}
+
+nav a[aria-current="page"] {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 39rem) {
+  .portfolio-page .wrap {
+    width: calc(100% - 2rem);
+  }
 }

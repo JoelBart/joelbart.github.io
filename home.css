@@ -1,0 +1,79 @@
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding-block: clamp(3.5rem, 9vw, 8rem);
+}
+
+.home-hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+
+.home-role {
+  margin-top: .85rem;
+  color: var(--teal);
+  font-size: clamp(1.15rem, 2.8vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.home-hero .intro {
+  max-width: 49ch;
+  margin-top: 1.15rem;
+  line-height: 1.65;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.65rem;
+}
+
+.home-actions .primary {
+  margin-top: 0;
+  border: 1px solid transparent;
+}
+
+.home-secondary {
+  display: inline-block;
+  padding: .75rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-secondary:hover {
+  border-color: var(--teal);
+}
+
+.home-portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #edf2ee;
+}
+
+.home-portrait img {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 47rem) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-block: 3.25rem;
+  }
+
+  .home-portrait {
+    width: min(100%, 17rem);
+  }
+}
