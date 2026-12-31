@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Joel Bartolo designs PCBs and develops firmware for embedded systems. Explore his projects and technical experience.">
   <link rel="canonical" href="https://joelbart.github.io/">
-  <link rel="stylesheet" href="styles.css?v=portfolio">
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="styles.css?v=site-nav">
+  <link rel="stylesheet" href="home.css?v=site-nav">
   <title>Joel Bartolo | Embedded Systems &amp; PCB Design</title>
   <script src="local-links.js" defer></script>
   <script>
@@ -20,27 +20,46 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./" aria-current="page"><span class="brand-mark" aria-hidden="true">JB</span> Joel Bartolo</a>
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">JB</span> Joel Bartolo</a>
       <nav aria-label="Main navigation">
-        <a href="projects/">Projects</a>
-        <a href="cv/">CV</a>
-        <a href="contact/">Contact</a>
+        <a href="./" aria-current="page">Home</a>
+        <a href="./services/">Services</a>
+        <a href="./projects/">Projects</a>
+        <a href="./contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main class="wrap" id="main">
-    <section class="home-hero" aria-labelledby="home-title">
+    <section class="home-hero" id="about" aria-labelledby="home-title">
       <div class="home-bio">
         <h1 id="home-title">Joel Bartolo</h1>
         <p class="home-role">Embedded systems &amp; PCB design</p>
         <p class="intro">I design PCBs and develop firmware for embedded systems. My work covers schematic design, board bring-up, and bench testing.</p>
         <div class="home-actions">
           <a class="primary" href="projects/">View projects</a>
-          <a class="home-secondary" href="cv/">View CV</a>
+          <a class="home-secondary" href="#cv">View CV</a>
         </div>
       </div>
       <!-- When a portrait is ready, add an image with alt text and remove aria-hidden. -->
       <figure class="home-portrait" aria-hidden="true"></figure>
+    </section>
+
+    <section class="home-cv" id="cv" aria-labelledby="cv-title">
+      <h2 id="cv-title">CV</h2>
+      <dl class="portfolio-details">
+        <div>
+          <dt>Hardware</dt>
+          <dd>Schematic capture, PCB layout, and fabrication documentation in KiCad.</dd>
+        </div>
+        <div>
+          <dt>Firmware</dt>
+          <dd>STM32 development and embedded communication over Ethernet, Modbus TCP, UART, and RS-485.</dd>
+        </div>
+        <div>
+          <dt>Testing</dt>
+          <dd>Board bring-up, bench testing, and documenting results.</dd>
+        </div>
+      </dl>
     </section>
   </main>
 </body>

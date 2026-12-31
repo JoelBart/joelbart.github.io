@@ -127,3 +127,27 @@ nav a[aria-current="page"] {
     width: calc(100% - 2rem);
   }
 }
+
+.portfolio-details {
+  max-width: 52rem;
+  margin: 1.25rem 0 0;
+}
+
+.portfolio-details > div {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.portfolio-details dt {
+  font-weight: 700;
+}
+
+.portfolio-details dd {
+  max-width: 58ch;
+  margin: .3rem 0 0;
+  color: var(--sub);
+}
+
+.case-study-nav {
+  margin-top: 1.25rem;
+}

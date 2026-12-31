@@ -3,44 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Technical experience in embedded systems and PCB design by Joel Bartolo.">
-  <link rel="canonical" href="https://joelbart.github.io/cv/">
-  <link rel="stylesheet" href="../styles.css?v=portfolio">
-  <link rel="stylesheet" href="cv.css">
-  <script src="../local-links.js" defer></script>
+  <link rel="canonical" href="https://joelbart.github.io/">
   <title>CV | Joel Bartolo</title>
+  <script>
+    const homepage = window.location.protocol === "file:" ? "../index.html" : "../";
+    window.location.replace(homepage + window.location.search + (window.location.hash || "#cv"));
+  </script>
 </head>
-<body class="portfolio-page">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">JB</span> Joel Bartolo</a>
-      <nav aria-label="Main navigation">
-        <a href="../projects/">Projects</a>
-        <a href="./" aria-current="page">CV</a>
-        <a href="../contact/">Contact</a>
-      </nav>
-    </div>
-  </header>
-  <main class="wrap section" id="main">
-    <h1>CV</h1>
-    <section class="cv-focus" aria-labelledby="technical-focus">
-      <h2 id="technical-focus">Technical focus</h2>
-      <dl>
-        <div>
-          <dt>Hardware</dt>
-          <dd>Schematic capture, PCB layout, and fabrication documentation in KiCad.</dd>
-        </div>
-        <div>
-          <dt>Firmware</dt>
-          <dd>STM32 development and embedded communication over Ethernet, Modbus TCP, UART, and RS-485.</dd>
-        </div>
-        <div>
-          <dt>Testing</dt>
-          <dd>Board bring-up, bench testing, and documenting results.</dd>
-        </div>
-      </dl>
-    </section>
-  </main>
+<body>
+  <p><a href="../index.html#cv">Open Joel Bartolo’s CV</a></p>
 </body>
 </html>
