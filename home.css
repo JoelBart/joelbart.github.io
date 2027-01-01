@@ -1,4 +1,25 @@
 .home-hero {
+  position: relative;
+  isolation: isolate;
+  background: #102f2d;
+  color: #f4faf6;
+}
+
+.home-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 35%;
+  background-color: #31675c;
+  background-image:
+    linear-gradient(90deg, #102f2d, #102f2d70 52%, #102f2d42),
+    url("projects/eagle/eth-slv/images/eth-slv-front.png");
+  background-blend-mode: normal, luminosity;
+  background-position: center, 72% center;
+  background-size: cover;
+  content: "";
+}
+
+.home-hero-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
   align-items: center;
@@ -14,7 +35,7 @@
 
 .home-role {
   margin-top: .85rem;
-  color: var(--teal);
+  color: var(--mint);
   font-size: clamp(1.15rem, 2.8vw, 1.65rem);
   font-weight: 650;
   line-height: 1.35;
@@ -23,6 +44,7 @@
 .home-hero .intro {
   max-width: 49ch;
   margin-top: 1.15rem;
+  color: #dfeee8;
   line-height: 1.65;
 }
 
@@ -36,29 +58,39 @@
 .home-actions .primary {
   margin-top: 0;
   border: 1px solid transparent;
+  background: var(--mint);
+  color: #102f2d;
+}
+
+.home-actions .primary:hover {
+  background: #c4f3db;
+}
+
+.home-actions .primary:focus-visible {
+  outline-color: var(--mint);
 }
 
 .home-secondary {
   display: inline-block;
   padding: .75rem 1.15rem;
-  border: 1px solid var(--line);
+  border: 1px solid #dfeee880;
   border-radius: 6px;
-  color: var(--teal);
+  color: #f4faf6;
   font-weight: 700;
   text-decoration: none;
 }
 
 .home-secondary:hover {
-  border-color: var(--teal);
+  border-color: var(--mint);
 }
 
 .home-portrait {
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid #dfeee840;
   border-radius: 10px;
-  background: #edf2ee;
+  background: #102f2d26;
 }
 
 .home-portrait img {
@@ -67,7 +99,15 @@
 }
 
 @media (max-width: 47rem) {
-  .home-hero {
+  .home-hero::before {
+    inset: 20% 0 0;
+    background-image:
+      linear-gradient(180deg, #102f2d, #102f2df2 28%, #102f2d70 70%, #102f2d55),
+      url("projects/eagle/eth-slv/images/eth-slv-front.png");
+    background-position: center, 65% bottom;
+  }
+
+  .home-hero-inner {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding-block: 3.25rem;
