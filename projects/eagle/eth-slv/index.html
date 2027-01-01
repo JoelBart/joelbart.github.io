@@ -8,8 +8,9 @@
   <meta property="og:description" content="An embedded systems case study covering Ethernet, inter-board communication, display control, and bench testing.">
   <meta property="og:image" content="https://joelbart.github.io/projects/eagle/eth-slv/images/system-architecture.png">
   <link rel="canonical" href="https://joelbart.github.io/projects/eagle/eth-slv/">
-  <link rel="stylesheet" href="../../../styles.css?v=site-nav">
+  <link rel="stylesheet" href="../../../styles.css?v=projects-menu">
   <script src="../../../local-links.js" defer></script>
+  <script src="../../../projects-menu.js" defer></script>
   <title>ETH-SLV Modbus Display Controller</title>
 </head>
 <body>
@@ -20,7 +21,14 @@
       <nav aria-label="Main navigation">
         <a href="../../../">Home</a>
         <a href="../../../services/">Services</a>
-        <a href="../../../projects/">Projects</a>
+        <div class="projects-menu">
+          <a href="../../../projects/">Projects</a>
+          <button type="button" aria-label="Project categories" aria-expanded="false" aria-controls="project-categories" hidden><span aria-hidden="true"></span></button>
+          <ul class="projects-menu-links" id="project-categories" hidden>
+            <li><a href="../../../projects/#case-studies">Case Studies</a></li>
+            <li><a href="../../../projects/#hardware-designs">Hardware Designs</a></li>
+          </ul>
+        </div>
         <a href="../../../contact/">Contact</a>
       </nav>
     </div>

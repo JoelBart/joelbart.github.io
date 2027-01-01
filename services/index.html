@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="PCB design, embedded firmware, and hardware testing by Joel Bartolo.">
   <link rel="canonical" href="https://joelbart.github.io/services/">
-  <link rel="stylesheet" href="../styles.css?v=site-nav">
+  <link rel="stylesheet" href="../styles.css?v=projects-menu">
   <script src="../local-links.js" defer></script>
+  <script src="../projects-menu.js" defer></script>
   <title>Services | Joel Bartolo</title>
 </head>
 <body class="portfolio-page">
@@ -17,7 +18,14 @@
       <nav aria-label="Main navigation">
         <a href="../">Home</a>
         <a href="../services/" aria-current="page">Services</a>
-        <a href="../projects/">Projects</a>
+        <div class="projects-menu">
+          <a href="../projects/">Projects</a>
+          <button type="button" aria-label="Project categories" aria-expanded="false" aria-controls="project-categories" hidden><span aria-hidden="true"></span></button>
+          <ul class="projects-menu-links" id="project-categories" hidden>
+            <li><a href="../projects/#case-studies">Case Studies</a></li>
+            <li><a href="../projects/#hardware-designs">Hardware Designs</a></li>
+          </ul>
+        </div>
         <a href="../contact/">Contact</a>
       </nav>
     </div>

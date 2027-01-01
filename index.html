@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Joel Bartolo designs PCBs and develops firmware for embedded systems. Explore his projects and technical experience.">
   <link rel="canonical" href="https://joelbart.github.io/">
-  <link rel="stylesheet" href="styles.css?v=site-nav">
+  <link rel="stylesheet" href="styles.css?v=projects-menu">
   <link rel="stylesheet" href="home.css?v=site-nav">
   <title>Joel Bartolo | Embedded Systems &amp; PCB Design</title>
   <script src="local-links.js" defer></script>
+  <script src="projects-menu.js" defer></script>
   <script>
     if (["#system", "#hardware", "#demo"].includes(window.location.hash)) {
       const caseStudy = window.location.protocol === "file:" ? "./projects/eagle/eth-slv/index.html" : "./projects/eagle/eth-slv/";
@@ -24,7 +25,14 @@
       <nav aria-label="Main navigation">
         <a href="./" aria-current="page">Home</a>
         <a href="./services/">Services</a>
-        <a href="./projects/">Projects</a>
+        <div class="projects-menu">
+          <a href="./projects/">Projects</a>
+          <button type="button" aria-label="Project categories" aria-expanded="false" aria-controls="project-categories" hidden><span aria-hidden="true"></span></button>
+          <ul class="projects-menu-links" id="project-categories" hidden>
+            <li><a href="./projects/#case-studies">Case Studies</a></li>
+            <li><a href="./projects/#hardware-designs">Hardware Designs</a></li>
+          </ul>
+        </div>
         <a href="./contact/">Contact</a>
       </nav>
     </div>

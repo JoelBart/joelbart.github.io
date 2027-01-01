@@ -21,8 +21,9 @@
   padding: clamp(1.3rem, 3vw, 2.3rem);
 }
 
-.featured-project h2 {
+.featured-project h3 {
   line-height: 1.2;
+  letter-spacing: -.048em;
 }
 
 .featured-project p {
@@ -41,7 +42,25 @@
   color: #004d3c;
 }
 
-.featured-project h2 { font-size: clamp(1.25rem, 2vw, 1.7rem); }
+.featured-project h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); }
+
+.project-group {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.project-group:first-of-type,
+.project-group .featured-project {
+  margin-top: 1.25rem;
+}
+
+.project-group h2 {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+}
+
+.project-group-note {
+  margin-top: .75rem;
+  color: var(--sub);
+}
 
 @media (max-width: 44rem) {
   .featured-project { grid-template-columns: 1fr; }
