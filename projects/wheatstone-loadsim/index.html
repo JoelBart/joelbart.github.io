@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wheatstone LoadSim is a pair of load-cell simulator boards for bench testing.">
+  <link rel="canonical" href="https://joelbart.github.io/projects/wheatstone-loadsim/">
+  <link rel="stylesheet" href="../../styles.css?v=shared-pcb-banner">
+  <link rel="stylesheet" href="../projects.css">
+  <script src="../../local-links.js" defer></script>
+  <script src="../../projects-menu.js" defer></script>
+  <title>Wheatstone LoadSim | Joel Bartolo</title>
+</head>
+<body class="portfolio-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">JB</span> Joel Bartolo</a>
+      <nav aria-label="Main navigation">
+        <a href="../../">Home</a>
+        <a href="../../services/">Services</a>
+        <div class="projects-menu">
+          <a href="../">Projects</a>
+          <button type="button" aria-label="Project categories" aria-expanded="false" aria-controls="project-categories" hidden><span aria-hidden="true"></span></button>
+          <ul class="projects-menu-links" id="project-categories" hidden>
+            <li><a href="../#case-studies">Case Studies</a></li>
+            <li><a href="../#hardware-designs">Hardware Designs</a></li>
+          </ul>
+        </div>
+        <a href="../../contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="pcb-banner page-banner">
+      <div class="wrap">
+        <h1>Wheatstone LoadSim</h1>
+      </div>
+    </div>
+    <div class="wrap page-content project-detail loadsim-detail">
+      <a class="project-link project-back" href="../#hardware-designs">Hardware Designs</a>
+      <div class="project-detail-copy">
+        <p>I designed these boards at Villacontrol SAC to bench-test load-cell inputs. They use a Wheatstone bridge with selectable shunt settings to simulate different sensor readings.</p>
+      </div>
+      <div class="loadsim-variants">
+        <article class="loadsim-variant">
+          <figure>
+            <img class="project-detail-figure" src="images/fixed-bridge.png" width="1096" height="672" alt="KiCad render of the Fixed Bridge PCB and its rotary shunt selector footprint">
+            <figcaption>
+              <h2>Fixed Bridge (V1.1)</h2>
+              <p>Uses four fixed 350 Ω bridge arms and eight trimmers to adjust the selectable shunt settings.</p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="loadsim-variant">
+          <figure>
+            <img class="project-detail-figure" src="images/trimmable-bridge.png" width="1096" height="672" alt="KiCad render of the Trimmable Bridge PCB with four additional bridge-arm trim positions">
+            <figcaption>
+              <h2>Trimmable Bridge (V2)</h2>
+              <p>Adds a 10 Ω trimmer and a bypass jumper to each bridge arm, allowing all four arms to be calibrated independently.</p>
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

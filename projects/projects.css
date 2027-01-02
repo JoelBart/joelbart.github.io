@@ -39,7 +39,7 @@
 }
 
 .project-link:hover {
-  color: #004d3c;
+  color: var(--teal-dark);
 }
 
 .featured-project h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); }
@@ -57,11 +57,119 @@
   font-size: clamp(1.65rem, 3vw, 2.2rem);
 }
 
-.project-group-note {
-  margin-top: .75rem;
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.project-card-media,
+.project-detail-figure {
+  background: #eee9df;
+}
+
+.project-card-media {
+  display: block;
+  border-radius: 9px 9px 0 0;
+}
+
+.project-card-media img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+
+.project-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+
+.project-card-copy p {
+  margin-block: .6rem 1rem;
   color: var(--sub);
 }
 
+.project-card-copy .project-link {
+  margin-top: auto;
+}
+
+.project-detail .project-back {
+  margin: 0 0 1.5rem;
+}
+
+.project-detail-copy {
+  max-width: 42rem;
+  margin-top: 1rem;
+  color: var(--sub);
+}
+
+.project-detail-copy p + p {
+  margin-top: .8rem;
+}
+
+.project-detail figure {
+  max-width: 55rem;
+  margin-top: 1.75rem;
+}
+
+.project-detail-figure {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.loadsim-detail .loadsim-variant {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.loadsim-variants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.loadsim-variant {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.loadsim-variant h2 {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  letter-spacing: -.025em;
+}
+
+.loadsim-detail .loadsim-variant figure {
+  margin: 0;
+}
+
+.loadsim-variant .project-detail-figure {
+  border: 0;
+  border-radius: 0;
+}
+
+.loadsim-variant figcaption {
+  margin: 0;
+  padding: 1.25rem;
+  font-size: 1rem;
+}
+
+.loadsim-variant figcaption p {
+  margin-top: .6rem;
+}
+
 @media (max-width: 44rem) {
-  .featured-project { grid-template-columns: 1fr; }
+  .featured-project, .loadsim-variants { grid-template-columns: 1fr; }
 }

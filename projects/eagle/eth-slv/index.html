@@ -8,7 +8,7 @@
   <meta property="og:description" content="An embedded systems case study covering Ethernet, inter-board communication, display control, and bench testing.">
   <meta property="og:image" content="https://joelbart.github.io/projects/eagle/eth-slv/images/system-architecture.png">
   <link rel="canonical" href="https://joelbart.github.io/projects/eagle/eth-slv/">
-  <link rel="stylesheet" href="../../../styles.css?v=projects-menu">
+  <link rel="stylesheet" href="../../../styles.css?v=shared-pcb-banner">
   <script src="../../../local-links.js" defer></script>
   <script src="../../../projects-menu.js" defer></script>
   <title>ETH-SLV Modbus Display Controller</title>
@@ -34,27 +34,29 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="project-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Embedded systems portfolio</p>
-        <h1 id="project-title">ETH-SLV Modbus<br class="desktop-break"> Display Controller</h1>
-        <p class="intro">A two-board controller that turns Ethernet commands into text and color on a HUB75 LED panel.</p>
-        <a class="primary" href="#demo">See the display demos</a>
-        <nav class="case-study-nav" aria-label="Case study sections">
-          <a href="#system">System</a>
-          <a href="#hardware">Hardware</a>
-        </nav>
-        <ul class="technologies" aria-label="Project technologies">
-          <li>STM32</li><li>Modbus TCP</li><li>W5500</li><li>HUB75</li>
-        </ul>
-      </div>
-      <figure class="hero-figure">
-        <div class="hero-art">
-          <img class="master-render" src="images/eagle-master-front.png" alt="Angled KiCad render of the EAGLE-MASTER controller PCB" width="1131" height="770" fetchpriority="high">
-          <img class="slave-render" src="images/eth-slv-front.png" alt="Angled KiCad render of the ETH-SLV Ethernet PCB" width="900" height="587">
+    <section class="pcb-banner" aria-labelledby="project-title">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">Embedded systems portfolio</p>
+          <h1 id="project-title">ETH-SLV Modbus<br class="desktop-break"> Display Controller</h1>
+          <p class="intro">A two-board controller that turns Ethernet commands into text and color on a HUB75 LED panel.</p>
+          <a class="primary" href="#demo">See the display demos</a>
+          <nav class="case-study-nav" aria-label="Case study sections">
+            <a href="#system">System</a>
+            <a href="#hardware">Hardware</a>
+          </nav>
+          <ul class="technologies" aria-label="Project technologies">
+            <li>STM32</li><li>Modbus TCP</li><li>W5500</li><li>HUB75</li>
+          </ul>
         </div>
-        <figcaption>KiCad renders of EAGLE-MASTER and ETH-SLV</figcaption>
-      </figure>
+        <figure class="hero-figure">
+          <div class="hero-art">
+            <img class="master-render" src="images/eagle-master-front.png" alt="Angled KiCad render of the EAGLE-MASTER controller PCB" width="1131" height="770" fetchpriority="high">
+            <img class="slave-render" src="images/eth-slv-front.png" alt="Angled KiCad render of the ETH-SLV Ethernet PCB" width="900" height="587">
+          </div>
+          <figcaption>KiCad renders of EAGLE-MASTER and ETH-SLV</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="section system" id="system" aria-labelledby="system-title">
